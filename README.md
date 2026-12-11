@@ -129,6 +129,22 @@ with worm.LANWormContext("https://10.1.1.1:9000", "api_key") as w:
     ...
 ```
 
+For hardware-independent application tests, use the compatible mock implementation
+instead of `sbtse.worm`. Existing context constructors can keep their original
+arguments; a local mount point, LAN URL, and API token are not accessed.
+
+```python
+from sbtse import mockworm as worm
+
+with worm.LocalWormContext("/unused/mock/path") as w:
+    info = w.info()
+    transaction = w.transaction_start("TEST", "data", "type")
+```
+
+The mock returns synthetic, mostly static values. It does not emulate real
+cryptographic signatures, TSE authorization rules, firmware behavior, or
+hardware errors and must not be used to validate TSE compliance.
+
 ## API Usage
 
 The API is executed as a single-thread single-process worker to avoid concurrent access to the TSE which might be problematic.
